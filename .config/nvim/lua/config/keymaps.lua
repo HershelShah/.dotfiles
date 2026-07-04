@@ -1,7 +1,7 @@
 -- Keymaps
 -- Leader is <Space> (set in config/lazy.lua)
 -- Plugin-specific keymaps live in their plugin files:
---   lsp.lua:        gd, gR, gi, gt, gD, <leader>D, <leader>rs
+--   lsp.lua:        gd, gD, grr/gri/grt (defaults + fzf list UI), <leader>D, <leader>rs
 --   fzf-lua.lua:    <leader>ff, <leader>fg, <leader>fb, <leader>fh, <leader>fk (keymaps),
 --                   <leader>ft (todos), <leader>gb, <leader>gc
 --   claudecode:     <leader>ac toggle, af focus, ar resume, aC continue,

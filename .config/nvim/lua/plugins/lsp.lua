@@ -25,12 +25,24 @@ return {
 					vim.keymap.set(mode, lhs, rhs, { buffer = event.buf, desc = desc })
 				end
 
-				-- FzfLua pickers (override built-ins to avoid quickfix/native select UI)
-				map("n", "gra", "<cmd>FzfLua lsp_code_actions<CR>", "Code actions")
-				map("n", "gR", "<cmd>FzfLua lsp_references<CR>", "Show LSP references")
+				-- Default gr* bindings with fzf-lua as the list UI: same built-in
+				-- vim.lsp.buf functions, but on_list (:h vim.lsp.ListOpts) hands
+				-- the results to an fzf picker (backed by the qf list) instead of
+				-- :copen. A single result jumps directly.
+				local fzf_list = function(list)
+					vim.fn.setqflist({}, " ", list)
+					if #list.items == 1 then
+						vim.cmd.cfirst()
+					else
+						require("fzf-lua").quickfix()
+					end
+				end
+				map("n", "grr", function() vim.lsp.buf.references(nil, { on_list = fzf_list }) end, "Show LSP references")
+				map("n", "gri", function() vim.lsp.buf.implementation({ on_list = fzf_list }) end, "Show LSP implementations")
+				map("n", "grt", function() vim.lsp.buf.type_definition({ on_list = fzf_list }) end, "Show LSP type definitions")
+
+				-- FzfLua pickers (no built-in equivalents)
 				map("n", "gd", "<cmd>FzfLua lsp_definitions<CR>", "Show LSP definitions")
-				map("n", "gi", "<cmd>FzfLua lsp_implementations<CR>", "Show LSP implementations")
-				map("n", "gt", "<cmd>FzfLua lsp_typedefs<CR>", "Show LSP type definitions")
 				map("n", "<leader>ls", "<cmd>FzfLua lsp_document_symbols<CR>", "Document symbols")
 				map("n", "<leader>lS", "<cmd>FzfLua lsp_workspace_symbols<CR>", "Workspace symbols")
 				map("n", "<leader>D", "<cmd>FzfLua diagnostics_document<CR>", "Buffer diagnostics")
@@ -73,7 +85,9 @@ return {
 					})
 				end
 
-				-- Built-in since nvim 0.10+: K (hover), grn (rename), <C-W>d (diagnostic float)
+				-- nvim 0.11 built-in defaults handle the rest: K (hover), grn (rename),
+				-- gra (code action → fzf-lua via register_ui_select), gO (document
+				-- symbols), <C-W>d (diagnostic float)
 			end,
 		})
 
