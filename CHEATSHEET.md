@@ -2,7 +2,8 @@
 
 Discovery shortcuts (use these first):
 
-- **In nvim**: press `<leader>` (Space) and wait — `mini.clue` lists every leader keymap
+- **In nvim**: press `<leader>` (Space) and wait — which-key lists every leader keymap;
+  `<leader>?` shows buffer-local keys, `<leader>fk` fuzzy-searches all keymaps
 - **In tmux**: `prefix + ?` lists every tmux binding
 - **In any shell**: `cheat` (alias) or `prefix + h` (tmux popup) opens this file
 
@@ -181,19 +182,22 @@ reviewr.
 
 ## nvim — leader groups
 
-Leader is `<Space>`. Press leader and wait to see groups.
+Leader is `<Space>`. Press leader and wait to see groups (which-key).
 
 | Group | Meaning |
 |---|---|
-| `<leader>a` | +claude |
+| `<leader>c` | +multicursor |
+| `<leader>d` | +diagnostics |
 | `<leader>f` | +find |
 | `<leader>g` | +git |
 | `<leader>h` | +hunk |
-| `<leader>l` | +lsp |
-| `<leader>m` | +mini |
+| `<leader>j` | +harpoon |
+| `<leader>l` | +symbols / lsp |
 | `<leader>n` / `<leader>p` | +swap next / prev |
-| `<leader>r` | +rename / restart |
+| `<leader>r` | +restart |
+| `<leader>s` | +search/replace |
 | `<leader>t` | +toggle |
+| `gr` | +lsp (nvim 0.11 built-ins) |
 
 ### General
 
@@ -202,11 +206,16 @@ Leader is `<Space>`. Press leader and wait to see groups.
 | `<leader>w` / `C-s` | save |
 | `<leader>q` | quit |
 | `<leader>x` | delete buffer (keeps window) |
-| `<leader>e` | file explorer at current file |
-| `<leader>E` | file explorer at cwd |
+| `<leader>e` / `-` | oil file explorer at current file's dir |
+| `<leader>E` | oil file explorer at cwd |
+| `<leader>o` | symbol outline (aerial) |
+| `<leader>tw` | trim trailing whitespace |
+| `<leader>tq` | toggle editable quickfix (quicker) |
 | `<Esc>` | clear search highlight |
-| `C-h/j/k/l` | window nav |
+| `C-h/j/k/l` | window nav (crosses into herdr panes at an edge) |
+| `M-j` / `M-k` | move line / selection down / up |
 | `v < / >` | indent + reselect |
+| `q` | close help / quickfix / man windows |
 
 ### Find (fzf-lua)
 
@@ -216,25 +225,45 @@ Leader is `<Space>`. Press leader and wait to see groups.
 | `<leader>fg` | live grep |
 | `<leader>fb` | buffers |
 | `<leader>fh` | help tags |
+| `<leader>fk` | keymaps |
+| `<leader>ft` | TODO / FIXME comments |
 | `<leader>gb` | git branches |
 | `<leader>gc` | git commits |
+| `<leader>gs` | git status (changed files) |
+| `<leader>gg` | lazygit (floating terminal) |
+
+### Search / replace (grug-far)
+
+| Key | Action |
+|---|---|
+| `<leader>sr` | project search/replace |
+| `<leader>sw` | search/replace word under cursor |
+
+### Flash (jump)
+
+| Key | Action |
+|---|---|
+| `s` | jump to label (normal / visual / operator) |
+| `<C-space>` | treesitter node selection (expand with repeated labels) |
+| `r` (operator-pending) | remote operation, e.g. `yr` + label |
 
 ### LSP
 
 | Key | Action |
 |---|---|
 | `K` | hover docs |
-| `gd` | definitions |
-| `gD` | declarations |
-| `gi` | implementations |
-| `gt` | type definitions |
-| `gR` | references |
-| `gra` | code actions |
+| `gd` | definitions (fzf) |
+| `gD` | declarations (fzf) |
+| `grr` | references (fzf list) |
+| `gri` | implementations (fzf list) |
+| `grt` | type definitions (fzf list) |
 | `grn` | rename symbol |
+| `gra` | code actions |
+| `gO` | document symbols (built-in) |
 | `<C-W>d` | diagnostic float |
-| `<leader>ls` / `<leader>lS` | doc / workspace symbols |
-| `<leader>D` | buffer diagnostics |
-| `<leader>dw` | workspace diagnostics |
+| `<leader>ls` / `<leader>lS` | document / workspace symbols (fzf) |
+| `<leader>D` | buffer diagnostics (fzf) |
+| `<leader>dw` | workspace diagnostics (fzf) |
 | `<leader>lf` | format buffer (conform) |
 | `<leader>lh` | switch source/header (clangd) |
 | `<leader>th` | toggle inlay hints |
@@ -246,7 +275,6 @@ Leader is `<Space>`. Press leader and wait to see groups.
 |---|---|
 | `]d` / `[d` | next / prev diagnostic |
 | `<leader>tt` | Trouble — diagnostics view |
-| `<leader>ts` | Trouble — symbols outline |
 
 ### Git hunks (gitsigns)
 
@@ -254,37 +282,33 @@ Leader is `<Space>`. Press leader and wait to see groups.
 |---|---|
 | `]h` / `[h` | next / prev hunk |
 | `<leader>hp` | preview hunk |
-| `<leader>hs` | stage hunk (or range in visual) |
-| `<leader>hr` | reset hunk |
-| `<leader>hu` | undo stage hunk |
+| `<leader>hs` | stage / unstage hunk (or visual range) |
+| `<leader>hr` | reset hunk (or visual range) |
 | `<leader>hS` | stage buffer |
 | `<leader>hR` | reset buffer |
 | `<leader>hb` | blame line (full) |
 | `<leader>hd` | diff this |
 | `<leader>td` | toggle deleted lines |
 
-### Claude (claudecode.nvim)
-
-`claude` CLI auto-discovers nvim via lock file — just run it in any tmux pane.
+### Harpoon
 
 | Key | Action |
 |---|---|
-| `<leader>ac` | toggle claude terminal in nvim |
-| `<leader>af` | focus claude |
-| `<leader>ar` | resume previous session |
-| `<leader>aC` | continue last session |
-| `<leader>am` | select model |
-| `<leader>ab` | add current buffer to context |
-| `<leader>as` (visual) | send selection |
-| `<leader>aa` | accept diff |
-| `<leader>ad` | deny diff |
+| `<leader>ja` | add current file |
+| `<leader>jj` | quick menu |
+| `<leader>1`–`<leader>4` | jump to slot N |
 
-### Treesitter — incremental selection
+### Multicursor
 
 | Key | Action |
 |---|---|
-| `<C-space>` | start / expand selection by node |
-| `<BS>` | shrink selection |
+| `C-Up` / `C-Down` | add cursor above / below |
+| `<leader>cn` / `<leader>cN` | add cursor at next / prev match of word |
+| `<leader>cs` | skip next match |
+| `<leader>cA` | add cursors at all matches |
+| `<leader>cx` | delete cursor (while active) |
+| `<Left>` / `<Right>` | cycle main cursor (while active) |
+| `<Esc>` | clear cursors (while active) |
 
 ### Treesitter — text objects (visual/operator, e.g. `va=`, `dim`)
 
@@ -310,7 +334,9 @@ Leader is `<Space>`. Press leader and wait to see groups.
 | `]c` `[c` | class start |
 | `]C` `[C` | class end |
 | `]i` `[i` | conditional start |
+| `]I` `[I` | conditional end |
 | `]l` `[l` | loop start |
+| `]L` `[L` | loop end |
 | `]s` | scope |
 | `]z` | fold |
 
@@ -321,17 +347,14 @@ Leader is `<Space>`. Press leader and wait to see groups.
 | `<leader>na` / `<leader>pa` | swap parameter next / prev |
 | `<leader>nm` / `<leader>pm` | swap function next / prev |
 
-### mini.nvim
+### nvim-surround
 
 | Key | Action |
 |---|---|
-| `sa{motion}{char}` | surround add (e.g. `saiw"` wraps word in `"`) |
-| `sd{char}` | surround delete |
-| `sr{old}{new}` | surround replace |
-| `gS` | splitjoin: toggle single ↔ multi-line |
-| `M-h/j/k/l` | move line / selection |
-| `<leader>mm` | toggle minimap |
-| `<leader>tw` | trim trailing whitespace |
+| `ys{motion}{char}` | add surround (e.g. `ysiw"` wraps word in `"`) |
+| `ds{char}` | delete surround |
+| `cs{old}{new}` | change surround |
+| `S{char}` (visual) | surround selection |
 
 ### blink.cmp (completion, in insert mode)
 
