@@ -316,11 +316,13 @@ clone_plugin fzf-tab                 https://github.com/Aloxaf/fzf-tab.git
 # Compile all configured tree-sitter parsers synchronously so a fresh setup is
 # fully provisioned up front (the plugin otherwise installs them lazily on first
 # file open). On --update, also refresh installed parsers in the same nvim run.
-# Blocks until done; errors are non-fatal.
+# Blocks until done; errors are non-fatal. A Lua error inside -c does not change
+# nvim's exit status, so pcall + os.exit(1) makes the guard below actually fire.
 ts_install_parsers() {
   echo "[install] treesitter parsers..."
-  local lua="local ts = require('nvim-treesitter'); ts.install(require('config.ts_parsers')):wait(600000)"
-  [[ "$UPDATE" == true ]] && lua="$lua; ts.update():wait(600000)"
+  local body="local ts = require('nvim-treesitter'); ts.install(require('config.ts_parsers')):wait(600000)"
+  [[ "$UPDATE" == true ]] && body="$body; ts.update():wait(600000)"
+  local lua="local ok, err = pcall(function() $body end); if not ok then io.stderr:write(tostring(err) .. '\\n'); os.exit(1) end"
   nvim --headless -c "lua $lua" +qa \
     || echo "[warn] treesitter parser install/update had errors — run :TSInstall in nvim" >&2
 }
@@ -336,7 +338,7 @@ fi
 if command -v fnm >/dev/null 2>&1 \
    && { [[ "$UPDATE" == true ]] || [[ -z "$(fnm ls 2>/dev/null | grep -v system || true)" ]]; }; then
   echo "[install] node (LTS via fnm)..."
-  fnm install --lts || echo "[warn] node LTS update failed" >&2
+  fnm install --lts && fnm default lts-latest || echo "[warn] node LTS update failed" >&2
 fi
 
 # --- Update git-cloned plugins ---
