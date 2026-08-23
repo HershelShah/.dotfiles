@@ -4,8 +4,8 @@ return {
 	config = function()
 		local fzf = require("fzf-lua")
 		fzf.setup({})
-		-- Route every vim.ui.select() menu (LSP code actions, Claude model
-		-- picker, any plugin's selection) through fzf-lua, sized to the content.
+		-- Route every vim.ui.select() menu (LSP code actions, any plugin's
+		-- selection) through fzf-lua, sized to the content.
 		fzf.register_ui_select(function(_, items)
 			local h = (#items + 4) / vim.o.lines
 			h = math.max(0.15, math.min(0.70, h))

@@ -55,10 +55,10 @@ autocmd("FileType", {
 	end,
 })
 
--- Reload files changed on disk (e.g. Claude's auto-accepted edits) so the buffer
--- and gitsigns reflect them without a manual :e. autoread only reloads on its own
--- triggers, so nudge it with :checktime. TermLeave fires when you <C-hjkl> out of
--- the Claude pane, refreshing whatever it just edited.
+-- Reload files changed on disk (e.g. an AI agent's edits in another herdr pane)
+-- so the buffer and gitsigns reflect them without a manual :e. autoread only
+-- reloads on its own triggers, so nudge it with :checktime. TermLeave fires when
+-- you <C-hjkl> out of a terminal pane, refreshing whatever it just edited.
 vim.o.autoread = true
 autocmd({ "FocusGained", "BufEnter", "CursorHold", "TermLeave" }, {
 	group = augroup("AutoReadCheck", { clear = true }),

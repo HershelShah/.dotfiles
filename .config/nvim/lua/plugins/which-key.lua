@@ -6,7 +6,6 @@ return {
 	event = "VeryLazy",
 	opts = {
 		spec = {
-			{ "<leader>a", group = "claude" },
 			{ "<leader>c", group = "multicursor" },
 			{ "<leader>d", group = "diagnostics" },
 			{ "<leader>f", group = "find" },
