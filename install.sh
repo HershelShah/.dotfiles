@@ -57,6 +57,8 @@ if [[ "$NO_LINK" == false ]]; then
   link .config/starship.toml
   link .config/kitty
   link .config/git
+  link .config/herdr/config.toml
+  link .config/herdr/plugins/config/persiyanov.reviewr/config.toml
   link .claude/settings.local.json
   echo ""
 fi
@@ -263,6 +265,32 @@ if need claude; then
 elif [[ "$UPDATE" == true ]]; then
   echo "[update] Claude Code..."
   claude update || true
+fi
+
+# herdr: terminal workspace manager for AI agents (installs to ~/.local/bin)
+if need herdr; then
+  echo "[install] herdr..."
+  curl -fsSL https://herdr.dev/install.sh | sh || echo "[warn] herdr install failed" >&2
+elif [[ "$UPDATE" == true ]]; then
+  echo "[update] herdr..."
+  herdr update || echo "[warn] herdr update failed" >&2
+fi
+# Claude Code hook so herdr can restore Claude sessions after a server restart.
+# Writes ~/.claude/hooks/herdr-agent-state.sh + hook entries in ~/.claude/settings.json.
+if command -v herdr >/dev/null 2>&1 && [[ -d "$HOME/.claude" ]] \
+   && [[ ! -f "$HOME/.claude/hooks/herdr-agent-state.sh" ]]; then
+  echo "[install] herdr claude integration..."
+  herdr integration install claude || echo "[warn] herdr claude integration failed" >&2
+fi
+# herdr plugins (keybindings live in .config/herdr/config.toml). Re-running
+# install updates an existing plugin, so this doubles as the --update path.
+if command -v herdr >/dev/null 2>&1; then
+  for p in paulbkim-dev/vim-herdr-navigation qu8n/herdr-automatic-rename persiyanov/herdr-reviewr; do
+    if [[ "$UPDATE" == true ]] || ! herdr plugin list 2>/dev/null | grep -q "github:$p@"; then
+      echo "[install] herdr plugin $p..."
+      herdr plugin install "$p" --yes || echo "[warn] herdr plugin $p failed" >&2
+    fi
+  done
 fi
 
 # fzf-git.sh

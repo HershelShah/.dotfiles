@@ -1,0 +1,4 @@
+# herdr-reviewr plugin config (https://github.com/persiyanov/herdr-reviewr)
+# install.sh symlinks this to ~/.config/herdr/plugins/config/persiyanov.reviewr/config.toml.
+# Re-read on every refresh/toggle. `e` opens files in $EDITOR (nvim).
+theme = "tokyo-night"

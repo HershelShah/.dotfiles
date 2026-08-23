@@ -48,6 +48,61 @@ Prefix is `C-Space`.
 
 ---
 
+## herdr (AI agent workspaces)
+
+Prefix is `C-Space` (same as tmux). Press it twice to send a literal `C-Space`
+to the pane. Config: `~/.config/herdr/config.toml`. `herdr` launches or attaches
+to the persistent session.
+
+| Key | Action |
+|---|---|
+| `prefix ?` | help / all keybinds |
+| `prefix q` | detach |
+| `prefix w` | workspace picker |
+| `prefix g` | goto (navigate mode) |
+| `prefix N` | new workspace |
+| `prefix G` | new git worktree workspace |
+| `prefix D` | close workspace |
+| `prefix c` | new tab |
+| `prefix 1-9` | jump to tab N |
+| `prefix p` / `prefix n` | prev / next tab |
+| `prefix X` | close tab |
+| `prefix v` / `prefix -` | split vertical / horizontal |
+| `prefix h/j/k/l` | move between panes |
+| `prefix Tab` | cycle panes |
+| `prefix z` | zoom pane |
+| `prefix r` | resize mode |
+| `prefix x` | close pane |
+| `prefix e` | edit scrollback in $EDITOR |
+| `prefix b` | toggle sidebar |
+| `prefix s` | settings |
+| `prefix R` | reload config |
+| `prefix M-g` | lazygit popup (custom) |
+| `C-h/j/k/l` | move between panes, seamless with nvim splits (vim-herdr-navigation plugin) |
+| `prefix M-r` | reviewr: toggle agent-diff review pane (plugin) |
+
+Plugins (`herdr plugin list`): vim-herdr-navigation, herdr-automatic-rename
+(tabs auto-named after the running command / agent task, `[N]` jump prefixes),
+reviewr.
+
+### reviewr (inside the pane)
+
+| Key | Action |
+|---|---|
+| `j` / `k` | move through changed files / diff |
+| `]` / `[` | next / prev hunk |
+| `Tab` | switch navigator ↔ diff |
+| `u` / `b` / `t` | scope: uncommitted / branch / last agent turn |
+| `v` then `j`/`k` | select lines |
+| `c` | comment on selection |
+| `s` | send all comments to the agent's input |
+| `e` | open file at line in nvim |
+| `1` / `2` / `3` | tabs: changes / all files / PR |
+| `?` | all keys |
+| `q` | quit |
+
+---
+
 ## zsh / shell
 
 ### Modern CLI aliases

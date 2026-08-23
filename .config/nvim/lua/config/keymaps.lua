@@ -51,13 +51,33 @@ map("x", "<M-k>", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 map("v", "<", "<gv", { desc = "Indent left" })
 map("v", ">", ">gv", { desc = "Indent right" })
 
--- Window navigation (previously mini.basics)
-map("n", "<C-h>", "<C-w>h", { desc = "Go to left window" })
-map("n", "<C-j>", "<C-w>j", { desc = "Go to lower window" })
-map("n", "<C-k>", "<C-w>k", { desc = "Go to upper window" })
-map("n", "<C-l>", "<C-w>l", { desc = "Go to right window" })
+-- Window navigation. Inside herdr (vim-herdr-navigation plugin), hitting a
+-- split edge hands focus to the neighbouring herdr pane; herdr forwards the
+-- same keys into nvim when it has focus. Plain <C-w> nav outside herdr.
+local wincmd_for = { left = "h", down = "j", up = "k", right = "l" }
+local function win_nav(dir)
+	return function()
+		local prev = vim.api.nvim_get_current_win()
+		vim.cmd("wincmd " .. wincmd_for[dir])
+		if vim.api.nvim_get_current_win() ~= prev then
+			return
+		end
+		local pane = vim.env.HERDR_PANE_ID
+		if pane and pane ~= "" then
+			local herdr = vim.env.HERDR_BIN_PATH
+			if herdr == nil or herdr == "" then
+				herdr = "herdr"
+			end
+			vim.fn.system({ herdr, "pane", "focus", "--direction", dir, "--pane", pane })
+		end
+	end
+end
+map("n", "<C-h>", win_nav("left"), { desc = "Go to left window" })
+map("n", "<C-j>", win_nav("down"), { desc = "Go to lower window" })
+map("n", "<C-k>", win_nav("up"), { desc = "Go to upper window" })
+map("n", "<C-l>", win_nav("right"), { desc = "Go to right window" })
 
--- Same nav from terminal-mode, so <C-hjkl> escapes the Claude Code pane too
+-- Same nav from terminal-mode, so <C-hjkl> escapes a terminal pane too
 map("t", "<C-h>", [[<C-\><C-n><C-w>h]], { desc = "Go to left window" })
 map("t", "<C-j>", [[<C-\><C-n><C-w>j]], { desc = "Go to lower window" })
 map("t", "<C-k>", [[<C-\><C-n><C-w>k]], { desc = "Go to upper window" })

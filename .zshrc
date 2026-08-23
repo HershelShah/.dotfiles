@@ -90,11 +90,19 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 # direnv (auto-load .envrc on cd)
 command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
 
+# herdr completions (compinit already ran above)
+command -v herdr >/dev/null 2>&1 && source <(herdr completion zsh)
+# herdr-automatic-rename plugin: live tab names from the running command
+for _f in "$HOME"/.config/herdr/plugins/github/herdr-automatic-rename-*/shell/hook.zsh(N); do
+  source "$_f"; break
+done
+unset _f
+
 # Starship prompt (must be last)
 command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 
 # Warn if key tools are missing
-for _cmd in nvim starship fzf zoxide tmux gh direnv sesh; do
+for _cmd in nvim starship fzf zoxide tmux gh direnv sesh herdr; do
   command -v "$_cmd" >/dev/null 2>&1 || echo "[warn] $_cmd not found — run ~/.dotfiles/install.sh"
 done
 unset _cmd
