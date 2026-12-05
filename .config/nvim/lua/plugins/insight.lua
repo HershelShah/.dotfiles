@@ -6,5 +6,12 @@ return {
 	keys = {
 		{ "<leader>ii", "<cmd>Insight<cr>", desc = "Insight: review working tree" },
 	},
-	opts = {},
+	opts = {
+		agent = {
+			"claude",
+			"-p",
+			"--allowedTools",
+			"Bash(git diff *),Bash(git show *),Bash(git status *),Read,Grep",
+		},
+	},
 }
